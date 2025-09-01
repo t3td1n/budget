@@ -34,5 +34,13 @@ if not st.session_state.data.empty:
     # Pie chart for category distribution
     st.subheader("Category Distribution")
     category_summary = st.session_state.data.groupby(['Category', 'Type'])['Amount'].sum().reset_index()
-    fig = px.pie(category_summary, values='Amount', names='Category', title='Category Distribution', color='Type')
-    st.plotly_chart(fig)
+
+fig = px.pie(
+    category_summary,
+    values='Amount',
+    names='Category',
+    title='Category Distribution',
+    color_discrete_sequence=px.colors.sequential.Purples
+)
+st.plotly_chart(fig)
+
